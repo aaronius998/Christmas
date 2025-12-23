@@ -1,0 +1,190 @@
+
+/* === Festive Theme Styles === */
+:root {
+  --bg: #02201B; /* deep evergreen */
+  --bg-2: #06352D;
+  --text: #F8FAF9;
+  --muted: #CDE5E1;
+  --gold: #EAB308;
+  --red: #B91C1C;
+  --berry: #9D174D;
+  --accent: #34D399; /* mint */
+  --btn-primary: #D97706; /* warm amber */
+  --btn-secondary: #6B7280; /* slate */
+}
+
+/* Base */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: radial-gradient(1200px 700px at 50% -200px, #0b3f35, var(--bg)),
+              linear-gradient(180deg, var(--bg), var(--bg-2) 70%);
+}
+
+.visually-hidden { position: absolute !important; clip: rect(1px, 1px, 1px, 1px); padding: 0 !important; border: 0 !important; height: 1px !important; width: 1px !important; overflow: hidden; }
+
+.hero { text-align: center; padding: 3rem 1rem 1rem; }
+.title { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: 0.5px; }
+.subtitle { max-width: 60ch; margin: 0.75rem auto 0; color: var(--muted); }
+.controls { display: grid; place-items: center; margin-top: 0.75rem; }
+
+.content { display: grid; place-items: center; gap: 1rem; padding: 1rem; }
+.card { width: min(900px, 92vw); background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; backdrop-filter: blur(4px); padding: 2rem; }
+
+/* Snow overlay */
+.snow {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,0.8) 50%, transparent 51%),
+    radial-gradient(3px 3px at 30% 5%, rgba(255,255,255,0.7) 50%, transparent 51%),
+    radial-gradient(2px 2px at 50% 30%, rgba(255,255,255,0.8) 50%, transparent 51%),
+    radial-gradient(3px 3px at 70% 10%, rgba(255,255,255,0.7) 50%, transparent 51%),
+    radial-gradient(2px 2px at 90% 25%, rgba(255,255,255,0.8) 50%, transparent 51%);
+  animation: snowfall 18s linear infinite;
+  opacity: 0.5;
+}
+@keyframes snowfall {
+  0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
+  100% { background-position: 0 700px, 0 600px, 0 500px, 0 650px, 0 550px; }
+}
+
+/* Present */
+.present {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(380px, 70vw);
+  height: 320px;
+  margin: 1rem auto;
+  border: none;
+  background: none;
+  cursor: pointer;
+  z-index: 1;
+}
+.present:focus-visible { outline: 3px dashed var(--gold); outline-offset: 4px; }
+.open-hint { margin-top: 0.5rem; color: var(--muted); font-size: 0.95rem; }
+
+.box { position: relative; width: 100%; height: 100%; perspective: 1000px; }
+.lid, .front, .side, .inside { position: absolute; }
+
+/* Box base */
+.front, .side {
+  background: linear-gradient(135deg, #8B1A1A, var(--red));
+  border: 2px solid rgba(0,0,0,0.15);
+}
+.front { width: 80%; height: 58%; left: 10%; bottom: 8%; border-radius: 8px; }
+.side  { width: 80%; height: 58%; left: 10%; bottom: 8%; transform: rotateY(30deg); transform-origin: left center; filter: brightness(0.85); border-radius: 8px; }
+
+/* Lid */
+.lid {
+  width: 86%; height: 22%; left: 7%; top: 16%;
+  background: linear-gradient(135deg, #b91c1c, #ef4444);
+  border: 2px solid rgba(0,0,0,0.15);
+  border-radius: 10px;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  box-shadow: 0 12px 20px rgba(0,0,0,0.25);
+}
+
+/* Bow */
+.bow {
+  position: absolute; inset: 0; display: block;
+}
+.bow::before, .bow::after {
+  content: ""; position: absolute;
+  background: linear-gradient(180deg, #FFD166, #EAB308);
+}
+.bow::before { left: 50%; top: -12px; width: 18px; height: 44px; transform: translateX(-50%); border-radius: 10px; }
+.bow::after  { top: 50%; left: -12px; width: 44px; height: 18px; transform: translateY(-50%); border-radius: 10px; }
+
+/* Ribbon */
+.front::after, .front::before {
+  content: ""; position: absolute; background: linear-gradient(180deg, #FFD166, #EAB308);
+}
+.front::after { left: 50%; top: 0; width: 14px; height: 100%; transform: translateX(-50%); border-radius: 7px; }
+.front::before { left: 0; top: 50%; width: 100%; height: 12px; transform: translateY(-50%); border-radius: 7px; }
+
+/* Inside of the box */
+.inside { left: 12%; right: 12%; bottom: 10%; top: 24%;
+  background: linear-gradient(180deg, #4f0f0f, #300808 60%, #220606);
+  border-radius: 10px; box-shadow: inset 0 18px 40px rgba(0,0,0,0.5), inset 0 -6px 12px rgba(0,0,0,0.25);
+}
+.cash-note {
+  position: absolute; left: 50%; bottom: 14%; transform: translateX(-50%) translateY(20px) scale(0.95);
+  width: 120px; height: 60px; border-radius: 6px;
+  background: linear-gradient(135deg, #dbeafe, #fef3c7);
+  color: #0f172a; display: grid; place-items: center; font-weight: 800; letter-spacing: 1px;
+  box-shadow: 0 12px 18px rgba(0,0,0,0.35);
+  opacity: 0;
+}
+
+/* Open animation state */
+.present.open .lid { animation: lid-open-real 1000ms cubic-bezier(.2,.7,.2,1.1) forwards; }
+.present.open .front { animation: box-pop-real 760ms cubic-bezier(.19,1,.22,1) 120ms forwards; }
+.present.open .side  { animation: side-pop-real 760ms cubic-bezier(.19,1,.22,1) 120ms forwards; }
+.present.open .open-hint { opacity: 0; transition: opacity 300ms ease; }
+.present.open .inside { box-shadow: inset 0 22px 60px rgba(234,179,8,0.18), inset 0 -10px 20px rgba(255,255,255,0.08); }
+.present.open .bow { animation: ribbon-sway 1200ms ease-in-out 200ms 2 alternate; }
+.present.open .cash-note { animation: note-rise 900ms cubic-bezier(.22,1,.36,1) 280ms forwards; }
+
+@keyframes lid-open-real {
+  0%   { transform: rotateX(0deg) rotateY(0deg) translateZ(0) translateY(0); }
+  35%  { transform: rotateX(-40deg) rotateY(-20deg) translateZ(8px) translateY(-6px); }
+  65%  { transform: rotateX(-110deg) rotateY(-15deg) translateZ(12px) translateY(-10px); }
+  100% { transform: rotateX(-125deg) rotateY(-10deg) translateZ(14px) translateY(-12px); box-shadow: 0 24px 28px rgba(0,0,0,0.35); }
+}
+@keyframes box-pop-real {
+  0% { transform: translateZ(0) scale(1); }
+  60% { transform: translateZ(46px) scale(1.04); filter: brightness(1.08); }
+  100% { transform: translateZ(36px) scale(1.02); }
+}
+@keyframes side-pop-real {
+  0% { transform: rotateY(30deg) translateZ(0); }
+  60% { transform: rotateY(12deg) translateZ(24px); }
+  100% { transform: rotateY(16deg) translateZ(22px); }
+}
+@keyframes ribbon-sway { 0% { transform: rotate(0deg) scale(1); } 100% { transform: rotate(3deg) scale(1.04); } }
+@keyframes note-rise {
+  0% { opacity: 0; transform: translateX(-50%) translateY(20px) scale(0.95) rotate(-2deg); }
+  50% { opacity: 1; transform: translateX(-50%) translateY(-6px) scale(1.02) rotate(1deg); }
+  100% { opacity: 1; transform: translateX(-50%) translateY(-12px) scale(1) rotate(0deg); }
+}
+
+/* Buttons */
+.btn { text-decoration: none; display: inline-block; padding: 0.6rem 1rem; border-radius: 999px; font-weight: 600; }
+.btn-primary { background: var(--btn-primary); color: var(--text); }
+.btn-secondary { background: var(--btn-secondary); color: var(--text); }
+.btn-tertiary { background: transparent; color: var(--muted); border: 1px solid rgba(255,255,255,0.2); }
+.btn-tertiary:hover { border-color: rgba(255,255,255,0.35); color: #fff; }
+.btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.signature { margin-top: 1rem; font-style: italic; color: var(--muted); }
+.signoff { margin-top: 0.25rem; color: var(--text); }
+
+/* Skyline */
+.footer-art { margin-top: 2rem; }
+.skyline { width: 100%; height: 140px; display: block; }
+
+/* Footer */
+.footer { text-align: center; color: var(--muted); padding: 1rem; }
+
+/* Confetti */
+.confetti {
+  position: fixed; top: -10px; width: 10px; height: 18px; z-index: 2;
+  opacity: 0.9; transform: translateY(-100px) rotate(0deg);
+  animation: fall linear forwards;
+}
+@keyframes fall {
+  0% { transform: translateY(-100px) rotate(0deg); }
+  100% { transform: translateY(110vh) rotate(720deg); }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .snow, .present.open .lid, .present.open .front, .present.open .side, .present.open .bow, .confetti, .cash-note {
+    animation: none !important;
+  }
+}
